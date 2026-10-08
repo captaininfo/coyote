@@ -1,5 +1,32 @@
 # images/agent/bot.Dockerfile
-FROM python:3.11-slim
+
+# Base pinned to an explicit Debian release rather than the floating
+# `python:3.11-slim`, so two builds of the same commit cannot land on a
+# different Debian release. That matters from v0.5.2 on, when this image
+# becomes a published release binary: a rebuild inside a release line must not
+# change the Debian release underneath a version that has already been gated.
+# It pins the distribution, not the dependency tree -- this alone does not make
+# the image reproducible from the commit.
+#
+# This pins the release tag, not a digest, so it still follows upstream
+# rebuilds within trixie: Debian point releases and Python patch versions can
+# still move under it, and the exact base can differ between builds. So
+# changing this line -- or rebuilding after the tag has moved -- means
+# re-running this image's gate:
+#
+#   * `torch.version.cuda` is None, and no `nvidia-*` packages are installed.
+#     Assert on CUDA absence, and never on a `+cpu` version string: that
+#     suffix is not applied uniformly across architectures or torch versions,
+#     so a literal `+cpu` check can fail a perfectly correct image. Do not use
+#     `torch.cuda.is_available()` either -- it reports False on any machine
+#     without an NVIDIA driver, so it passes just as readily for a CUDA build.
+#   * the build-time embedding model loads with `--network none` and returns
+#     384 dimensions.
+#   * the container reports healthy.
+#   * the GraphRAG chain answers a real question against a real graph.
+#
+# The pytest suite does not exercise this image, so it is not part of that gate.
+FROM python:3.11-slim-trixie
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
