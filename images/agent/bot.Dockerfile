@@ -53,11 +53,20 @@ RUN pip install --no-cache-dir -U pip
 # nvidia-*-cu12 packages that this image can never use — the compose GPU
 # profile is commented out and the Agent only ever embeds on CPU.
 #
-# Architecture-aware: the `+cpu` local-version wheels are published only for
-# x86_64 / Windows. On arm64 (e.g. Apple Silicon, where Docker builds a
-# linux/arm64 image) that wheel does not exist, so we install the plain
-# manylinux aarch64 wheel — which is already CPU-only. TARGETARCH is a
-# BuildKit built-in build arg ("arm64" / "amd64").
+# Architecture-aware, and specific to the torch version pinned below: at
+# 2.5.1 the `+cpu` local-version wheels are published for x86_64 / Windows but
+# NOT for aarch64, so arm64 (e.g. Apple Silicon, where Docker builds a
+# linux/arm64 image) gets the plain manylinux aarch64 wheel instead. That
+# wheel is CPU-only -- 92 MB, against 2.4 GB for the CUDA aarch64 wheel
+# PyTorch does publish at this same version on its cu124 index -- so the arm64
+# branch is safe because of which index serves it, not because no aarch64 CUDA
+# build exists.
+#
+# This is version-contingent: aarch64 `+cpu` wheels DO exist from torch 2.6.0
+# onward. If the pin below moves to 2.6.0 or later, collapse the two branches
+# into a single `+cpu` install and delete this note.
+#
+# TARGETARCH is a BuildKit built-in build arg ("arm64" / "amd64").
 ARG TARGETARCH
 RUN if [ "$TARGETARCH" = "arm64" ]; then \
       pip install --no-cache-dir torch==2.5.1 \
