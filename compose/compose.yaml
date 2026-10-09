@@ -47,6 +47,9 @@ services:
     restart: unless-stopped
     networks: [coyote_net]
 
+  # GPU acceleration is not wired up. Uncommenting this does NOT work: profiles
+  # merge, so `--profile llm` would start two ollama services both binding 11434.
+  # Proposed (untested) override + the reason: github.com/captaininfo/coyote/issues/12
   #llm-gpu:
     #extends: llm
     #profiles: ["llm-gpu"]
