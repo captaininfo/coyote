@@ -86,6 +86,36 @@ ENV SENTENCE_TRANSFORMERS_HOME=/opt/embedding_model
 RUN python -c "from sentence_transformers import SentenceTransformer; \
                SentenceTransformer('all-MiniLM-L6-v2')"
 
+# Load the model baked above from disk only; never revalidate it against the
+# Hub at runtime. Measured on the shipped default: every model load made 19
+# requests to huggingface.co (15 HEAD + 4 GET) re-checking seven metadata files
+# it already has. They carry no browsing data -- no pages, URLs, queries or
+# graph content -- only the public repo name and the commit already in this
+# image, plus whatever any HTTPS request exposes: this IP, a user agent and a
+# timestamp, once per model load. Not free, though:
+#
+#   * with huggingface.co unreachable rather than absent (a firewall, a captive
+#     portal), the load did not finish in 400 s. That is the failure this line
+#     prevents. `--network none` was never the realistic bad case: it fails fast
+#     and the model loads.
+#   * revalidation also WRITES. `refs/main` in the cache is rewritten on every
+#     networked load. It rewrote the same commit here, so nothing moved -- but
+#     the mechanism means an upstream retag of `main` would repoint it at a
+#     commit this image holds no snapshot for, so without this line the baked
+#     model is not guaranteed frozen. (Reasoned from the cache layout; upstream
+#     has not moved, so not observed.)
+#
+# MUST stay after the bake above. Set earlier, that RUN fails: offline mode has
+# nothing cached to load yet.
+#
+# Container-global, which is the cost -- any future code needing the Hub at
+# runtime fails here instead of working. Nothing does today: this image loads
+# exactly one model (app/chains.py), and the narrower `local_files_only=True`
+# measured worse (one request survives; 136 s against 3.5 s when the Hub is
+# unreachable). An ENV is a default, not a lock: override it to refresh the
+# model deliberately.
+ENV HF_HUB_OFFLINE=1
+
 # app code
 COPY app/ /app/
 
