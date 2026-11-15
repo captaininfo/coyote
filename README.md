@@ -258,4 +258,21 @@ Longer horizon:
 
 ## License
 
-GPL-v3 (copyleft). If you build on Coyote, your improvements stay open. See [`LICENSE`](LICENSE) for the full text.
+Coyote is free software under the **GNU General Public License, version 3 or later** (copyleft). If you build on Coyote, your improvements stay open. See [`LICENSE`](LICENSE) for the full text.
+
+    Copyright (C) 2023-2026 Justin Mason
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+Third-party code bundled in this repository keeps its own license: `ui/static/vendor/` holds Chart.js (MIT), Cytoscape.js (MIT) and D3 (ISC). The container images pull Neo4j, Ollama and the language-model weights at run time; those components are not redistributed here and carry their own terms.
