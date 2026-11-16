@@ -6,7 +6,15 @@
     <description>Developing Coyote in the open — notes on data and analytics for self-directed, informal learning.</description>
     <language>en-us</language>
     <atom:link href="https://captaininfo.github.io/coyote/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 30 Sep 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 15 Nov 2026 12:00:00 +0000</lastBuildDate>
+
+    <item>
+      <title>Coyote: A self-directed, informal learning record — Part 2</title>
+      <link>https://captaininfo.github.io/coyote/blog/2026-11-15-recognizing-what-mattered.html</link>
+      <guid isPermaLink="true">https://captaininfo.github.io/coyote/blog/2026-11-15-recognizing-what-mattered.html</guid>
+      <pubDate>Sun, 15 Nov 2026 12:00:00 +0000</pubDate>
+      <description>Highlights and notes as signals of what mattered, why Coyote keeps what you read apart from what you write, and a first measurement: can a note alone find the page it came from?</description>
+    </item>
 
     <item>
       <title>Coyote: A public experiment in data and analytics for self-directed, informal learning</title>

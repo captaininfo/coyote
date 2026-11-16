@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coyote: A self-directed, informal learning record — Part 2</title>
+<meta name="description" content="Can a learning record recognize which information you found meaningful? Post 2 of a series on Coyote: highlights and notes as signals of attention, why what you read is kept apart from what you write, and a first measurement against chance.">
+<link rel="stylesheet" href="../site.css">
+<link rel="alternate" type="application/rss+xml" title="Coyote — blog" href="../feed.xml">
+<link rel="canonical" href="https://captaininfo.github.io/coyote/blog/2026-11-15-recognizing-what-mattered.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Coyote: A self-directed, informal learning record — Part 2">
+<meta property="og:description" content="Highlights and notes as signals of what mattered, and a first measurement: can a note alone find the page it came from?">
+<meta property="og:url" content="https://captaininfo.github.io/coyote/blog/2026-11-15-recognizing-what-mattered.html">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="horizon" aria-hidden="true">
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none" role="presentation" focusable="false">
+    <path fill="#1a1810" d="M0,124 L118,110 L186,118 L268,96 L338,106 L430,86 L512,100 L604,90 L700,104 L790,92 L884,102 L978,88 L1066,100 L1140,94 L1200,104 L1200,200 L0,200 Z"/>
+    <path fill="#0a0a0a" d="M0,158 L96,150 L150,152 L212,132 L246,132 L268,150 L352,146 L398,154 L472,140 L540,150 L612,138 L664,148 L742,136 L800,146 L846,128 L880,128 L904,144 L992,140 L1064,150 L1132,142 L1200,152 L1200,200 L0,200 Z"/>
+  </svg>
+</div>
+
+<div class="shell">
+
+  <header class="masthead">
+    <p class="wordmark"><a href="../index.html">🐾 Coyote</a> &nbsp;·&nbsp; <a href="index.html">Blog</a></p>
+    <h1>Coyote: A self-directed, informal learning record — Part 2</h1>
+    <p class="dateline">15 November 2026 &nbsp;·&nbsp; Post 2 of a series</p>
+  </header>
+
+  <main id="main" class="sheet">
+
+
+    <p class="lead">This is the second post in a series introducing Coyote — a free, open-source, local-first learning record, 100% controlled by you (the user). <a href="https://captaininfo.github.io/coyote/blog/2026-09-30-a-public-experiment.html" target="_blank">Read the first post here</a>.</p>
+
+        <figure>
+          <img src="images/ui-annotations.png" width="1475" height="745" alt="Coyote's interface in its Recent Annotations view: dozens of small green and blue nodes scattered across a dark blue sky, each labelled with the text of one of the author's own notes and joined by faint lines, above a cartoon desert horizon with a coyote and cacti.">
+          <figcaption><b>Figure 1:</b> Coyote's "Recent Annotations" view. Every node is a note I wrote to myself while reading.</figcaption>
+        </figure>
+
+    <h2>Quick recap (in case you missed post #1)</h2>
+    <p>Coyote is an instrument and intelligent record for your self-directed, informal learning. While you browse the web, it quietly gathers data on your learning and information behavior, turning what you read and write into a semantic, longitudinal knowledge graph that lives on your computer. </p>
+    <p>Coyote is also a public experiment. Learning technologies for self-directed, informal learning are an under-researched space, so claims in this space should really be understood as hypotheses (<a href="https://www.tandfonline.com/doi/full/10.1080/02601370.2026.2633668">Morris et al</a>, <a href="https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1876973/full" target="_blank">Villegas-Ch et al</a>). My bet is that in such a space, a community of contributors, bringing diverse perspectives and know-how, will do a better job of envisioning and testing a tool for the commons than a lone developer ever could. I certainly hope folks contribute, but even if they don’t, this project <em>must</em> be open and public regardless. The <em>whole point</em> of this project <em>IS the ethos!</em> </p>
+
+    <h3>The story so far</h3>
+    <p>Post #1 introduced a Montana woman who learns that a biofuels company plans to dump industrial wastewater into decommissioned oil wells above her community's aquifer. She decides to “do her own research” online and then attend a public county meeting about the plans. While she reads, Coyote builds her record on her laptop: each webpage becomes a node in her knowledge graph, woven into a structured tapestry of concepts (the Wikidata ontology) and stored as a vector — a mathematical representation of the page’s semantic meaning (see post #1). </p>
+
+    <h3>Cashing the check I wrote in Post #1: A bold hypothesis</h3>
+    <p>In Post #1, I posed a rather bold “hypothesis,” which is that Coyote doesn't just record that you visited a webpage — it <em>recognizes if the information you read was meaningful to you</em>. My task in this post is to explain how that’s conceivably possible. Spoiler: there are at least two mechanisms by which Coyote does this:</p>
+    <ol>
+        <li><strong>Annotations are signals:</strong> When you highlight a passage or write a note about it, you are showing and telling the record what mattered <em>to you</em>.</li>
+        <li><strong>Ideas that are useful get used:</strong> When something you read turns up again in something you <em>write</em>, that recurrence is a trace of an idea that mattered enough for you to use it.</li>
+    </ol>
+    <p>I’ll go ahead and write one more check now: in blog post #3, I’ll outline a suggested method by which anyone can download Coyote and test this hypothesis using your own data. This is the public experiment operationalized. </p>
+
+    <h2>Chapter 2: Our protagonist gets involved</h2>
+
+        <figure>
+          <img src="images/county-meeting.jpg" width="1459" height="755" alt="Hand-drawn illustration of a public meeting: a woman in glasses stands at a podium with a microphone, a row of townspeople seated in chairs on either side of her, and more figures sketched in grey in the rows behind.">
+          <figcaption><b>Figure 2:</b> The county meeting to review the biofuels company's wastewater proposal.</figcaption>
+        </figure>
+
+    <p>It’s a chilly January morning, and the county meeting to review the biofuels company’s wastewater proposal is about to start. About eighty people show up. Our protagonist is one of them. </p>
+    <p>She sits and listens. Several people make genuinely good points. She finds their statements compelling… despite the fact that they contradict each other. She came in feeling like she had a decent handle on the issue. Now she’s not sure she can tell who’s right. </p>
+    <p>When a representative from the biofuels company speaks, she finds him unnervingly persuasive. He cites an EPA report claiming the aquifer is too deep to drill for drinking water. But wait, didn’t she read somewhere that the aquifer is already being used for drinking water? He goes on to say that wastewater won’t migrate to potable water in the aquifer for about 10,000 years. Next, a water resources specialist from the MSU Extension office tells the room that the local geology isn’t understood well enough to know how long that migration would actually take. The county sanitarian says she wants to test the wastewater, and the company has refused to give her a sample. The biofuels rep says that’s not true. Both sides sound confident. None of them agree on the facts.</p>
+    <p>Our protagonist doesn’t speak. Afterward, she talks to a few people — the sanitarian, the extension specialist — who might turn into collaborators, mentors, or just people worth knowing. She leaves without resolving much, except for one thing: she wants to get more involved.</p>
+    <p>A meeting transcript goes up on the local paper’s website a few days later. She reads it and annotates it. As she reflects and writes in the virtual margins of the transcript, a new thought begins to emerge. She wants to contribute to the conversation, maybe she could do that through writing? Re-reading her notes, she thinks she poses good questions. Her critiques are specific. Her jokes aren’t half bad. Maybe she has something to say that’s worth others’ time? Is it crazy to think that her annotated notes could be the raw materials for an op/ed in the local newspaper? Maybe not.</p>
+
+    <h3>Here’s what Coyote is doing</h3>
+    <p>The following "technical" description is in reality an over-simplification for a general blog-reading audience. For a technically truer account, please read Coyote's README.md and ARCHITECTURE.md files (found in its GitHub repo. See bottom of post for link).</p>
+
+        <figure>
+          <img src="images/webpage-annotations.png" width="1334" height="850" alt="A news article about injecting fracking wastewater underground in the Permian Basin, with four passages highlighted in yellow, and the Hypothes.is sidebar open on the right showing the notes written against those passages.">
+          <figcaption><b>Figure 3:</b> Annotating a news article with Hypothes.is: the highlights sit in the page, the notes they carry sit in the margin.</figcaption>
+        </figure>
+
+    <p>She annotates the transcript using <a href="https://hypothes.is" target="_blank">Hypothes.is</a>, a web annotation tool that's free for individuals and built on open-source software. Web annotation is analogous to scribbling notes in the margins of a book, except that annotations can be public or private. Hypothes.is requires an account, and that account can be connected to Coyote.</p>
+    <p>She highlights what seems important. Where a claim confuses her, she notes it. Where something reminds her of an article she’s read, she writes it down. Even when she’s foggy on where she’s encountered an idea, it’s still worth noting: “I think I’ve read something like this. I can’t remember where.”</p>
+    <p>The act of highlighting text on a webpage, if nothing else, means that she likely read the text that she highlighted. In other words, the highlight is a behavioral trace of her attention on that webpage. For what it’s worth, of the 200 annotations in my own current Coyote record, 87 are highlights with no note at all — almost half the record is bare attention signal. What the Coyote MVP does with that signal today is simple: it stores the highlighted passage and the annotated note (if present) as a node in the graph, connecting it to the webpage node that is the object of the annotation.</p>
+    <p>Her annotated notes that she writes to herself are even stronger signals of salience because they explain the highlighted text’s significance <em>in her own words</em>. She might note a use for the passage, recognize a connection to her existing knowledge, flag an idea as something to return to, or argue against it.</p>
+    <p>Now we come to a crucial architectural feature of Coyote that makes everything else I’ve described (and more that I’ve not yet described) possible: her annotation data does not get lumped into the same data pile as data about what she read. Coyote keeps two separate data corpora — all the information she consumes (inputs: pages, articles, transcripts) and all of her intellectual and behavioral output (outputs: her annotations, and eventually her notes, drafts, and stated goals) are differentiated. Keeping these two corpora distinct is what makes questions like "how does what I wrote relate to what I read?" even expressible. A single undifferentiated data pile can't answer them. </p>
+
+    <h3>She decides to write an op-ed</h3>
+    <p>Our protagonist wants to contribute to the conversation, but she’s never written anything persuasive for publication. For her, the goal of learning persuasive writing isn’t academic. She cares about it because she cares about the larger issue—clean water for her family and community. And frankly, she’s angry about what feels like an obvious injustice. She reads about argument structure, drafts and then re-drafts, goes back to her own research for support, and reads more to fill the gaps she now knows are there.</p>
+    <p>One piece of advice that resonates with her is arguing in good faith: represent the other side's argument as fairly and as strongly as you can before you take it apart. So she goes back to the transcript and works through the biofuels representative's case properly — annotating it paragraph by paragraph, paraphrasing his argument in her own words as charitably as she can manage. She does the same with the report he cited. Then she annotates the sanitarian's source, which is a source that more closely represents her point of view — what she wishes to be true.</p>
+    <p>Those annotations are where her thinking actually happens. The op-ed is still a Word document on her laptop; the reasoning that will go into it is in the margins of the things she read.</p>
+
+    <h3>Here’s what Coyote is doing</h3>
+    <p>Recall from post #1 that every webpage she reads is stored as a vector, a mathematical representation of the webpage’s meaning, i.e., its semantic “aboutness.” Recall also that these vector representations are somewhat analogous to map or GIS coordinates in that they define a kind of location in high-dimensional space for the unique semantic aboutness of a given webpage. Her annotations get the same treatment. So Coyote can quantitatively measure the semantic distance between any two things in the record. The measurement does not answer the question "do these share keywords?" but rather answers the question "how close are these in meaning?" The term for that kind of measurement is cosine similarity.</p>
+    <p>Now we’ve reached the second explanation of my bold hypothesis that Coyote can recognize information that a user found meaningful: ideas that are useful get used. Coyote’s two corpora, input-output, architecture lets us use cosine similarity to measure the semantic distances between what our protagonist has read and what she has written. When the quantitative/semantic shape of an idea she met weeks ago, in a different article, resurfaces in a note she wrote about something else, we can identify and measure their semantic similarity. Whether or not something like this could ever be used to study the evolving shapes of one’s ideas over time is unknown, but it’s a tantalizing possibility.</p>
+    <p>Two things are worth noting here. </p>
+    <p>First, information retrieval is an incidental consequence of Coyote’s design. Remember our protagonist’s thought during the meeting: "...wait, didn’t I read somewhere that the aquifer is already being used for drinking water?" She can ask Coyote using natural language: “What did I read a month or two ago about the Madison aquifer in Montana that said it was being used for drinking water?” That’s enough information for Coyote to find the article in her record. For a self-directed learner this is an uncanny feature: you don't need the right search terms, you just need the shape of the idea.</p>
+    <p>Coyote was not designed to be an information retrieval system, and to see it as IR is to misunderstand it. Nonetheless, it may end up being remarkably good at it. </p>
+    <p>Second, to say she found something she read meaningful is not the same as saying she agreed with it. Our protagonist’s most careful, most effortful annotations in this whole narrative are the ones in which she “steelmans” an argument she thinks is wrong. The record reflects her engagement with the arguments of the biofuels rep and the EPA report as clearly as any sources with which she agrees.</p>
+
+    <h3>A preview of blog post #3’s public experiment</h3>
+    <p>Coyote’s second mechanism for identifying what information a user found meaningful—the “useful ideas get used” / cosine similarity part—is testable. That’s because there's a fact to check against: when our protagonist annotates a webpage, a relationship or edge is created in the knowledge graph that connects the annotation node to the webpage node. So Coyote already knows which page was the object of each annotation. To test the correlations between user input data and user output data, you can hide/ignore the relationships/edges that connect annotation nodes to webpage nodes, hand the system only the annotation's prose, ask it to compare the quantitative/semantic shape of the annotation’s prose to the quantitative/semantic shape of every webpage node in the record, and then rank every webpage in the record according to its measured semantic alignment/fidelity with that of the annotation. Then we watch to see where the real source lands.</p>
+    <p>On my own Coyote record — one user, one extended reading period, 255 pages — I ran this on all 93 of my annotations that contain any prose at all. The true source page came back as the single closest page 36% of the time, landed in the top five 54% of the time, and had a median rank of 4. For comparison, ranking those same 255 pages at random would make the true source the closest page 0.4% of the time, and put its median rank around 127.</p>
+    <p>The numbers improve if I require a couple of real sentences. For the 63 notes of 100 characters or more: median rank 2, and the closest page 44% of the time. And then (surprise!), they get worse again at the top end. My 15 longest notes, the ones over 300 characters, recover their source only 20% of the time. My guess is that those are notes where I write on some tangent that diverges from the meaning of the webpage I was reading. In other words, I might have been synthesizing across several articles, or thinking out loud about my own project. If that's right, it's the instrument noticing that my thinking left the page — which is a good part of what post #3 is about. But again, we’re only talking about 15 notes, so maybe better not to look too deeply.</p>
+    <p>There are important caveats. This analysis is of one person's record (mine), and my reading tends to cluster fairly heavily on a few topics. Also, I sometimes echo a page's vocabulary in my notes about it. And it only works for annotations with actual prose in them. I have a lot of annotations that say things like “I don’t get it,” "What does that mean?," and my personal favorite “Huh?.” These contain little meaning of their own so there's nothing to match. How I measured it, where it breaks, and how you can run it on your own record is the subject of the next post.</p>
+    <p>There’s also an important question to ask: is it really the same idea that she consumed, that got constructed or connected in the black box of her mind, and that’s now re-emerging in her intellectual output? Or is it merely an idea that coincidentally happens to have a very similar vector location/shape as the idea that she previously consumed? The answer is… well, there are a few answers. </p>
+    <p>My first and best answer is... I don’t know. At least not yet.</p>
+    <p>My second answer is to restate what Coyote is and what it is not. Coyote is essentially an instrument and data record for your informal learning data and networked information behavior. Its job is to make your data visible to you. Coyote is not an AI researcher or an AI teacher. It is certainly not an AI psychometrician and it has no business positing mental constructs about you. Keeping Coyote honest on this second point is really important, and it’s yet another reason this project needs to be open and public. </p>
+    <p>Third, this is a public experiment. Asking questions like “Is this input/output correlation stronger than chance?” might be out of Coyote’s wheelhouse, but it doesn’t have to be out of ours.</p>
+    <p>Finally, it’s time to address the pigeon in the room. Coyote isn't claiming to see inside our protagonist’s head. It watches two things she actually did — what she read and what she wrote — and measures the relationship between them. I’m sure many of you have recognized, and perhaps bristled at, the old behaviorist vocabulary of inputs, output, and mental black boxes. But the behaviorists used the black box to explain and control behavior from the outside, for someone else's purposes. Coyote inverts the audience: the only person it reports to is the one who’s inside the box—you. Coyote assumes your inner life matters tremendously—way too much to let a technology make guesses about it. So Coyote declines to guess, and hands her over the evidence to you instead. Or perhaps more aptly, it declines to answer as best it’s able to decline, because no technology is truly neutral. </p>
+
+    <h2>What comes next?</h2>
+    <p>Post #3 is the public experiment. This post asserted a result; the next one opens the hood. I'll elaborate on how I think the measurement above works, where it breaks, what I think it does not yet show, and how to run it against your own record. An ideal outcome of blog post #3 would be critical responses from readers who have more expertise in experimental design, educational pyschology, psychometrics, etc. than I will ever have telling me all the ways the experiment breaks down and perhaps how it could be done again... but better. </p>
+    <p>On trying Coyote yourself: The Coyote v0.5.1 code is open (it has a GPLv3 license) and is available on GitHub now. That said, unless you’re fairly tech-savvy, I'd wait a few weeks. This version of Coyote builds its own Docker images on your machine, which takes 30–40 minutes and a lot of system resources on a typical laptop, which is not the first impression I want to make. Coyote v0.5.2 will ship using pre-built images instead, which should cut install time to a few minutes of downloading. If you'd rather not babysit a build, <a href="https://github.com/captaininfo/coyote" target="_blank">watch or star the repo</a> and you'll see it the moment v0.5.2 lands.</p>
+    <p>One final note: this post has no comment box. You can annotate it directly with Hypothes.is — the same tool our protagonist uses. </p>
+    <p>Thanks for reading!</p><br>
+    <p>&nbsp;</p>
+    <p>Written with feedback from Claude.</p>
+
+  </main>
+
+  <footer class="site-foot">
+    <span><a href="../index.html">Coyote</a></span>
+    <span><a href="index.html">All posts</a></span>
+    <span><a href="../feed.xml">RSS</a></span>
+    <span><a href="https://github.com/captaininfo/coyote">GitHub</a></span>
+    <span><a href="../privacy.html">Privacy</a></span>
+    <span>GPL-v3 · No analytics, no cookies, nothing loaded from third parties · Hosted on GitHub Pages, which logs visitor IPs</span>
+  </footer>
+
+</div>
+
+</body>
+</html>
