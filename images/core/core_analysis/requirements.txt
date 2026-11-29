@@ -3,6 +3,7 @@
 
 # Web scraping & parsing
 trafilatura==1.12.2
+pypdf==7.2.0
 
 # NLP & ML
 keybert==0.9.0

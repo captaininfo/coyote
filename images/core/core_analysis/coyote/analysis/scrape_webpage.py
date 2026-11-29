@@ -1,10 +1,13 @@
 # scrape_webpage.py
 
 import logging
+from io import BytesIO
 from urllib.parse import urlparse
 
 import requests
 import trafilatura
+from pypdf import PdfReader
+from pypdf.errors import PyPdfError
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +31,8 @@ _FETCH_HEADERS = {
 # single-threaded serial, so the worst case is one slow page stalling the
 # queue by 30s, not a concurrency pile-up.
 _FETCH_TIMEOUT = (3.05, 30)
+_MAX_PDF_BYTES = 20 * 1024 * 1024
+_MAX_PDF_PAGES = 500
 
 # Bot/anti-DDoS interstitial detection.
 #
@@ -91,6 +96,32 @@ def _looks_like_bot_interstitial(text: str) -> bool:
     return any(pat in lowered for pat in _BOT_INTERSTITIAL_PATTERNS)
 
 
+def _extract_pdf(content: bytes) -> tuple[str, str]:
+    if len(content) > _MAX_PDF_BYTES:
+        logger.info("Skipping PDF larger than %s bytes", _MAX_PDF_BYTES)
+        return "", ""
+
+    try:
+        reader = PdfReader(BytesIO(content))
+        if reader.is_encrypted:
+            logger.info("Skipping encrypted PDF")
+            return "", ""
+        if len(reader.pages) > _MAX_PDF_PAGES:
+            logger.info("Skipping PDF with more than %s pages", _MAX_PDF_PAGES)
+            return "", ""
+        metadata = reader.metadata
+        title = str(metadata.title or "").strip() if metadata else ""
+        pages = [page.extract_text().strip() for page in reader.pages]
+        text = "\n\n".join(page for page in pages if page)
+    except (PyPdfError, ValueError, OSError, RecursionError) as exc:
+        logger.warning("Could not read PDF (%s)", type(exc).__name__)
+        return "", ""
+
+    if not text:
+        logger.info("PDF has no extractable text")
+    return title, text
+
+
 def scrape_webpage(url: str) -> tuple[str, str]:
     """
     Scrape the title and main text content from a webpage.
@@ -99,6 +130,7 @@ def scrape_webpage(url: str) -> tuple[str, str]:
     main-content extraction. Trafilatura handles encoding detection,
     boilerplate removal, and falls back through multiple extractors
     (readability, justext) when its primary algorithm fails.
+    PDF responses are read with pypdf using their existing text layer.
 
     Anti-bot interstitial filter: HTTP 4xx/5xx responses already route
     to the error path via raise_for_status(); this function additionally
@@ -133,22 +165,25 @@ def scrape_webpage(url: str) -> tuple[str, str]:
         )
         return "", ""
 
-    # Pass raw bytes; trafilatura's encoding detection is more robust than
-    # relying on response.text's charset inference.
-    html_bytes = response.content
-    if not html_bytes:
+    content = response.content
+    if not content:
         logger.debug(f"Empty response body from {url}")
         return "", ""
 
+    content_type = response.headers.get("Content-Type", "").partition(";")[0].strip().lower()
+    if content_type == "application/pdf":
+        return _extract_pdf(content)
+
+    # Trafilatura's encoding detection is more robust than response.text.
     try:
         text = trafilatura.extract(
-            html_bytes,
+            content,
             include_comments=False,
             include_tables=False,
         ) or ""
 
         title = ""
-        metadata = trafilatura.extract_metadata(html_bytes)
+        metadata = trafilatura.extract_metadata(content)
         if metadata and metadata.title:
             title = metadata.title.strip()
 
